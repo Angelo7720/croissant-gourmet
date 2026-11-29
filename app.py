@@ -1,42 +1,33 @@
 
-import gradio as gr
+
+import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
 
-# =====================================
-# CLASE INGREDIENTE
-# =====================================
+# ==================================
+# CLASES DEL PROYECTO
+# ==================================
+
 class Ingrediente:
     def __init__(self, nombre, stock):
         self.nombre = nombre
         self.stock = float(stock)
 
 
-# =====================================
-# CLASE RECETA
-# =====================================
 class Receta:
     def __init__(self, nombre, cantidades):
         self.nombre = nombre
         self.cantidades = cantidades
 
 
-# =====================================
-# CLASE CROISSANT
-# =====================================
 class Croissant:
     def __init__(self, nombre, receta):
         self.nombre = nombre
         self.receta = receta
 
 
-# =====================================
-# SISTEMA DE PRODUCCIÓN
-# =====================================
 class SistemaProduccion:
-
     def __init__(self):
-
         self.ingredientes = [
             "Harina", "Mantequilla", "Huevo",
             "Chocolate", "Queso"
@@ -71,93 +62,156 @@ class SistemaProduccion:
         return maximos
 
 
-# =====================================
-# ANÁLISIS Y GRÁFICAS
-# =====================================
-class AnalizadorProduccion:
+# ==================================
+# SISTEMA Y CONFIGURACIÓN
+# ==================================
 
-    def generar_grafica(self, stocks, consumo):
-
-        restantes = np.array(stocks) - consumo
-
-        x = np.arange(5)
-        ancho = 0.25
-
-        fig, ax = plt.subplots(figsize=(9, 5))
-
-        ax.bar(x - ancho, stocks, ancho, label="Stock")
-        ax.bar(x, consumo, ancho, label="Consumo")
-        ax.bar(x + ancho, restantes, ancho, label="Restante")
-
-        ax.set_xticks(x)
-        ax.set_xticklabels([
-            "Harina", "Mantequilla", "Huevo",
-            "Chocolate", "Queso"
-        ])
-
-        ax.set_ylabel("Gramos")
-        ax.set_title("Inventario de Croissant Gourmet")
-        ax.legend()
-        ax.grid(axis="y", alpha=0.3)
-
-        plt.tight_layout()
-        return fig
-
-
-# =====================================
-# CREAR OBJETOS
-# =====================================
 sistema = SistemaProduccion()
-analizador = AnalizadorProduccion()
 
+st.set_page_config(
+    page_title="Croissant Gourmet",
+    page_icon="🥐",
+    layout="wide"
+)
 
-# =====================================
-# FUNCIÓN PRINCIPAL
-# =====================================
-def ejecutar(tradicional, chocolate, queso,
-             harina, mantequilla, huevo,
-             stock_chocolate, stock_queso):
+st.title("🥐 CROISSANT GOURMET")
+st.subheader("Sistema de planificación y optimización de producción")
 
-    produccion = [
-        tradicional, chocolate, queso
-    ]
+st.write(
+    "Administra tus ingredientes, calcula el consumo "
+    "y verifica la viabilidad de producción."
+)
+
+st.divider()
+
+# ==================================
+# DATOS DE PRODUCCIÓN
+# ==================================
+
+st.header("📋 Producción deseada")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    tradicional = st.number_input(
+        "Croissant tradicional", min_value=0, step=1, value=20
+    )
+
+with col2:
+    chocolate = st.number_input(
+        "Croissant de chocolate", min_value=0, step=1, value=10
+    )
+
+with col3:
+    queso = st.number_input(
+        "Croissant de queso", min_value=0, step=1, value=8
+    )
+
+st.header("📦 Inventario disponible (gramos)")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    harina = st.number_input("Harina (g)", min_value=0, value=20000)
+
+with col2:
+    mantequilla = st.number_input("Mantequilla (g)", min_value=0, value=5000)
+
+with col3:
+    huevo = st.number_input("Huevo (g)", min_value=0, value=4000)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    stock_chocolate = st.number_input(
+        "Chocolate (g)", min_value=0, value=2000
+    )
+
+with col2:
+    stock_queso = st.number_input(
+        "Queso (g)", min_value=0, value=2500
+    )
+
+# ==================================
+# CÁLCULO
+# ==================================
+
+if st.button("🧮 CALCULAR PRODUCCIÓN", type="primary"):
+
+    produccion = [tradicional, chocolate, queso]
 
     stocks = [
         harina, mantequilla, huevo,
         stock_chocolate, stock_queso
     ]
 
-    valores = produccion + stocks
-
-    if any(v is None for v in valores):
-        return "Completa todos los campos.", None
-
-    if any(v < 0 for v in valores):
-        return "No se permiten valores negativos.", None
-
-    if any(not float(v).is_integer() for v in produccion):
-        return "La producción debe ser entera.", None
-
     consumo = sistema.calcular_consumo(produccion)
-
     restantes = np.array(stocks) - consumo
 
-    reporte = """
-🥐 CROISSANT GOURMET
-SISTEMA DE PRODUCCIÓN
-================================
+    st.divider()
+    st.header("📊 Resultados")
 
-PRODUCCIÓN PLANIFICADA:
-"""
+    st.metric("Total de croissants", int(sum(produccion)))
 
-    for nombre, cantidad in zip(
-        sistema.productos, produccion
+    if np.all(consumo <= stocks):
+        st.success("PRODUCCIÓN VIABLE: hay suficiente inventario.")
+    else:
+        st.error("PRODUCCIÓN NO VIABLE: inventario insuficiente.")
+
+    st.subheader("Consumo de ingredientes")
+
+    datos = []
+
+    for nombre, usado, stock, restante in zip(
+        sistema.ingredientes, consumo, stocks, restantes
     ):
-        reporte += f"\n{nombre}: {int(cantidad)} unidades"
+        datos.append({
+            "Ingrediente": nombre,
+            "Consumo (g)": round(float(usado), 2),
+            "Stock (g)": round(float(stock), 2),
+            "Restante (g)": round(float(restante), 2)
+        })
 
-    reporte += f"\n\nTOTAL: {int(sum(produccion))} croissants"
+    st.dataframe(datos, use_container_width=True)
 
-    reporte += "\n\nCONSUMO DE INGREDIENTES:\n"
+    if not np.all(consumo <= stocks):
+        st.subheader("Ingredientes faltantes")
+
+        for nombre, falta in zip(
+            sistema.ingredientes,
+            np.maximum(consumo - stocks, 0)
+        ):
+            if falta > 0:
+                st.warning(f"Faltan {falta:.0f} g de {nombre}")
+
+    st.subheader("📈 Gráfica de inventario")
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+
+    x = np.arange(5)
+    ancho = 0.25
+
+    ax.bar(x - ancho, stocks, ancho, label="Stock")
+    ax.bar(x, consumo, ancho, label="Consumo")
+    ax.bar(x + ancho, restantes, ancho, label="Restante")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(sistema.ingredientes)
+    ax.set_ylabel("Gramos")
+    ax.set_title("Análisis de inventario")
+    ax.legend()
+    ax.grid(axis="y", alpha=0.3)
+
+    plt.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+
+    st.subheader("Producción máxima individual")
+
+    maximos = sistema.calcular_maximo(stocks)
+
+    for nombre, maximo in zip(sistema.productos, maximos):
+        st.write(f"**{nombre}:** {maximo} unidades")
 
     for nombre, usado, stock, restante in zip(
         sistema.ingredientes, consumo, stocks, restantes
