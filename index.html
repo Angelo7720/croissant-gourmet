@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croissant Gourmet</title>
+
+<style>
+:root {
+  --cream: #f7f1e7;
+  --paper: #fffaf2;
+  --brown: #3a2418;
+  --cocoa: #6c4229;
+  --gold: #c58a45;
+  --muted: #76695e;
+  --line: #e8dccb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #f7f1e7ee;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+.mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brown);
+  color: white;
+  font-size: 23px;
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .17em;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  color: #634b39;
+}
+
+nav a:hover { color: var(--gold); }
+
+.btn {
+  display: inline-block;
+  padding: 13px 18px;
+  border-radius: 999px;
+  background: var(--brown);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--cocoa);
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--brown);
+  border: 1px solid var(--brown);
+}
+
+.hero {
+  padding: 65px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -.055em;
+  margin: 16px 0 20px;
+}
+
+h1 em {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 510px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.hero-img {
+  min-height: 410px;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-img img {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+  display: block;
+}
+
+.note {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: #fffaf2e8;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+section { padding: 70px 0; }
+
+.head {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 35px;
+}
+
+.head h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -.04em;
+  margin: 12px 0;
+}
+
+.head p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px #3a24180c;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content { padding: 20px; }
+
+.card h3 { margin: 0 0 8px; }
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--gold);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 800;
+}
+
+.story {
+  background: #eadfce;
+  border-radius: 28px;
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.story img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.story h2 {
+  font-size: 33px;
+  letter-spacing: -.04em;
+  margin: 12px 0;
+}
+
+.story p {
+  line-height: 1.7;
+  color: #6b5948;
+}
+
+.app {
+  background: var(--brown);
+  color: white;
+  border-radius: 27px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 25px;
+  align-items: center;
+}
+
+.app .eyebrow { color: #e8bd80; }
+
+.app h2 {
+  font-size: clamp(27px, 4vw, 40px);
+  margin: 12px 0;
+}
+
+.app p {
+  color: #e0cbb7;
+  line-height: 1.65;
+  max-width: 600px;
+}
+
+.app .btn {
+  background: #e7b875;
+  color: #352216;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.feature {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.feature .ico { font-size: 24px; }
+
+.feature h3 {
+  font-size: 15px;
+  margin: 10px 0 6px;
+}
+
+.feature p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  nav a:not(.btn) { display: none; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 42px 0;
+    gap: 26px;
+  }
+
+  .hero-img, .hero-img img {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .story {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .story img { height: 250px; }
+
+  .app {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .features { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">
+      <span class="mark">🥐</span>
+      <span>
+        CROISSANT GOURMET
+        <small>ARTESANÍA · CALIDAD · PLANEACIÓN</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#produccion">Producción</a>
+      <a class="btn" href="#produccion">Conocer el sistema</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero" id="inicio">
+  <div>
+    <div class="eyebrow">Horneamos ideas, servimos momentos</div>
+
+    <h1>
+      El sabor de la<br>
+      <em>perfección.</em>
+    </h1>
+
+    <p>
+      Croissants artesanales, ingredientes cuidadosamente seleccionados
+      y una forma más inteligente de planificar cada producción.
+    </p>
+
+    <div class="actions">
+      <a class="btn" href="#productos">Descubrir productos</a>
+      <a class="btn outline" href="#nosotros">Nuestra historia ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img
+      src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1100&q=85"
+      alt="Croissants recién horneados"
+    >
+    <div class="note">Recién horneados · Hechos con dedicación</div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Nuestro menú</div>
+      <h2>Pequeños detalles. Gran sabor.</h2>
+      <p>Conoce nuestras variedades, cada una con su propia receta y personalidad.</p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1623334044303-2410216e7ca0?auto=format&fit=crop&w=900&q=80"
+          alt="Croissant tradicional"
+        >
+        <div class="card-content">
+          <h3>Tradicional</h3>
+          <p>Capas delicadas, textura crujiente y aroma a mantequilla.</p>
+          <span class="tag">La esencia de siempre</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1618588507085-c6b8d4c7f3b9?auto=format&fit=crop&w=900&q=80"
+          alt="Croissant de chocolate"
+        >
+        <div class="card-content">
+          <h3>Chocolate</h3>
+          <p>Hojaldre dorado con el toque indulgente de chocolate.</p>
+          <span class="tag">Un toque dulce</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1608198093002-ad4e0054841d?auto=format&fit=crop&w=900&q=80"
+          alt="Croissant de queso"
+        >
+        <div class="card-content">
+          <h3>Queso</h3>
+          <p>Una alternativa salada, suave y deliciosa para cualquier momento.</p>
+          <span class="tag">Sabor que reconforta</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap story">
+    <img
+      src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80"
+      alt="Panadería artesanal"
+    >
+
+    <div>
+      <div class="eyebrow">Nuestra esencia</div>
+      <h2>Tradición que se mezcla con innovación.</h2>
+
+      <p>
+        Croissant Gourmet nace como una propuesta académica que conecta
+        la elaboración de productos de panadería con herramientas tecnológicas.
+        Buscamos mostrar cómo la planificación ayuda a aprovechar ingredientes,
+        organizar la producción y tomar decisiones con información.
+      </p>
+
+      <p>
+        Un proyecto que combina creatividad, matemática y programación
+        en una experiencia sencilla de usar.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="produccion">
+  <div class="app">
+    <div>
+      <div class="eyebrow">Planifica con precisión</div>
+      <h2>De la receta al cálculo.</h2>
+
+      <p>
+        Ingresa tu producción deseada, registra el inventario disponible
+        y conoce el consumo estimado, los ingredientes restantes
+        y la viabilidad del plan.
+      </p>
+    </div>
+
+    <a
+      class="btn"
+      href="STREAMLIT_APP_URL_AQUI"
+      target="_blank"
+      rel="noopener"
+    >
+      Abrir sistema de producción ↗
+    </a>
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="ico">🧮</div>
+      <h3>Cálculo de consumo</h3>
+      <p>Estimación de ingredientes para cada variedad según la cantidad solicitada.</p>
+    </div>
+
+    <div class="feature">
+      <div class="ico">📦</div>
+      <h3>Control de inventario</h3>
+      <p>Comparación entre existencias, consumo previsto y saldo.</p>
+    </div>
+
+    <div class="feature">
+      <div class="ico">📊</div>
+      <h3>Visualización clara</h3>
+      <p>Resultados en tablas y gráficas para entender la producción.</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong>🥐 CROISSANT GOURMET</strong><br>
+      Proyecto académico · Python · NumPy · Matplotlib · Streamlit
+    </div>
+    <div>Tradición, sabor y tecnología.</div>
+  </div>
+</footer>
+
+</body>
+</html>
